@@ -1,0 +1,140 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.gpage{min-height:560px;display:flex;align-items:center;justify-content:center;padding:1.5rem 1rem;font-family:var(--font-sans)}
+.gcard{background:var(--color-background-primary);border:2px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);padding:2rem 1.75rem;max-width:420px;width:100%;position:relative;overflow:hidden}
+.pixel-title{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--color-text-info);margin-bottom:1.5rem;line-height:1.8;text-align:center;letter-spacing:1px}
+.hp-bar-wrap{margin-bottom:1.25rem}
+.hp-label{display:flex;justify-content:space-between;font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.hp-bar{height:10px;background:var(--color-background-secondary);border-radius:20px;overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.hp-fill{height:100%;width:100%;background:var(--color-text-success);border-radius:20px;transition:width 1s ease}
+.sprite-row{display:flex;justify-content:center;margin:1rem 0 1.25rem;gap:2rem;align-items:flex-end}
+.sprite{font-size:48px;line-height:1;animation:float 2s ease-in-out infinite}
+.sprite2{font-size:36px;animation:float 2s ease-in-out infinite;animation-delay:.5s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.vs{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--color-text-tertiary);align-self:center}
+.dialog-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:1rem 1.25rem;margin-bottom:1.5rem;min-height:64px;position:relative}
+.dialog-name{font-size:10px;font-weight:500;color:var(--color-text-info);margin-bottom:6px;font-family:'Press Start 2P',monospace}
+.dialog-text{font-size:13px;color:var(--color-text-primary);line-height:1.6}
+.cursor{display:inline-block;width:8px;height:13px;background:var(--color-text-primary);animation:blink .7s step-end infinite;vertical-align:-2px;margin-left:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);background:transparent;cursor:pointer;font-size:13px;color:var(--color-text-primary);text-align:left;transition:all .15s;font-family:var(--font-sans)}
+.choice:hover{background:var(--color-background-secondary);border-color:var(--color-border-secondary)}
+.choice-key{font-family:'Press Start 2P',monospace;font-size:9px;width:22px;height:22px;border-radius:4px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-secondary);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--color-text-secondary)}
+.result-screen{display:none;text-align:center}
+.result-screen.show{display:block}
+.result-title{font-family:'Press Start 2P',monospace;font-size:11px;margin-bottom:1rem;line-height:1.8}
+.result-emoji{font-size:56px;display:block;margin-bottom:1rem;animation:bounce .6s ease infinite alternate}
+@keyframes bounce{from{transform:scale(1)}to{transform:scale(1.12)}}
+.result-msg{font-size:13px;color:var(--color-text-secondary);line-height:1.8;margin-bottom:1.25rem}
+.xp-badge{display:inline-block;font-family:'Press Start 2P',monospace;font-size:9px;padding:6px 14px;border-radius:20px;background:var(--color-background-warning);color:var(--color-text-warning);border:0.5px solid var(--color-border-warning);margin-bottom:1.25rem}
+.platform-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:.5rem}
+.pbtn{padding:9px 16px;border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-primary);font-family:var(--font-sans)}
+.pbtn:hover{border-color:var(--color-border-secondary)}
+.stars{font-size:20px;letter-spacing:4px;margin-bottom:.75rem}
+.na-screen{display:none;text-align:center}
+.na-screen.show{display:block}
+</style>
+<div class="gpage">
+<h2 class="sr-only">Gaming style webpage asking a friend if she is free to chat</h2>
+<div class="gcard">
+
+  <div class="pixel-title">✦ INCOMING MESSAGE ✦<br>[ PLAYER 2 DETECTED ]</div>
+
+  <div class="hp-bar-wrap">
+    <div class="hp-label"><span>Friendship XP</span><span id="xpval">100 / 100</span></div>
+    <div class="hp-bar"><div class="hp-fill" id="hpfill"></div></div>
+  </div>
+
+  <div class="sprite-row">
+    <div>
+      <div class="sprite">🧑‍💻</div>
+      <div style="font-size:10px;color:var(--color-text-secondary);text-align:center;margin-top:4px;font-family:'Press Start 2P',monospace;font-size:8px">YOU</div>
+    </div>
+    <div class="vs">VS</div>
+    <div>
+      <div class="sprite2">👧</div>
+      <div style="font-size:10px;color:var(--color-text-secondary);text-align:center;margin-top:4px;font-family:'Press Start 2P',monospace;font-size:8px">FRIEND</div>
+    </div>
+  </div>
+
+  <div class="dialog-box" id="dialogBox">
+    <div class="dialog-name">DEVELOPER_BOY:</div>
+    <div class="dialog-text" id="dialogText"><span class="cursor"></span></div>
+  </div>
+
+  <div class="choices" id="choices" style="display:none">
+    <button class="choice" onclick="answerYes()">
+      <span class="choice-key">A</span>
+      <span>Haa! Free chu 😊</span>
+    </button>
+    <button class="choice" onclick="answerNo()">
+      <span class="choice-key">B</span>
+      <span>Na, busy chu 📚</span>
+    </button>
+  </div>
+
+  <div class="result-screen" id="yesScreen">
+    <div class="stars">⭐⭐⭐</div>
+    <div class="result-title" style="color:var(--color-text-success)">QUEST<br>COMPLETE!</div>
+    <span class="result-emoji">🎉</span>
+    <div class="xp-badge">+ 999 XP UNLOCKED</div>
+    <div class="result-msg">Yayyy! Chat quest accept thayu!<br>Hame message kar —</div>
+    <div class="platform-btns">
+      <button class="pbtn"><i class="ti ti-brand-whatsapp" style="font-size:15px;vertical-align:-2px;margin-right:5px;color:#25D366" aria-hidden="true"></i>WhatsApp</button>
+      <button class="pbtn"><i class="ti ti-camera" style="font-size:15px;vertical-align:-2px;margin-right:5px;color:#FFFC00" aria-hidden="true"></i>Snapchat</button>
+    </div>
+  </div>
+
+  <div class="na-screen" id="naScreen">
+    <span class="result-emoji">📚</span>
+    <div class="result-title" style="color:var(--color-text-warning)">SIDE QUEST<br>ACTIVATED!</div>
+    <div class="result-msg">Saru chhe...<br>Exam mate vaanchan kar!<br><br>Jyare free tho tab message karis ne? 😊<br>Hamesha yahan chu.</div>
+    <div class="xp-badge">STUDY MODE ON 🔥</div>
+  </div>
+
+</div>
+</div>
+<script>
+const msg = "Tu free che?";
+let i = 0;
+function type(){
+  const el = document.getElementById('dialogText');
+  if(i < msg.length){
+    el.innerHTML = msg.slice(0,++i) + '<span class="cursor"></span>';
+    setTimeout(type, 60);
+  } else {
+    el.innerHTML = msg;
+    document.getElementById('choices').style.display='flex';
+  }
+}
+setTimeout(type, 600);
+
+function answerYes(){
+  document.getElementById('choices').style.display='none';
+  document.getElementById('dialogBox').style.display='none';
+  document.getElementById('yesScreen').className='result-screen show';
+  animateXP(100,999);
+}
+function answerNo(){
+  document.getElementById('choices').style.display='none';
+  document.getElementById('dialogBox').style.display='none';
+  document.getElementById('naScreen').className='na-screen show';
+  animateXP(100,20);
+}
+function animateXP(from,to){
+  const fill = document.getElementById('hpfill');
+  const val = document.getElementById('xpval');
+  const pct = Math.min(100, Math.round(to/10));
+  fill.style.width = pct+'%';
+  if(to > 100){
+    fill.style.background='var(--color-text-success)';
+    val.textContent = '999 / 100 🔥';
+  } else {
+    fill.style.background='var(--color-text-warning)';
+    val.textContent = '20 / 100';
+  }
+}
+</script>
